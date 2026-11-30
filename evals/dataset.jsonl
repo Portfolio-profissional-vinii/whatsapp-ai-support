@@ -1,0 +1,11 @@
+"""Dataset de avaliação — conversas com respostas esperadas (formato JSONL).
+
+Cada linha é um JSON com:
+{
+  "id": "eval-001",
+  "input": {"messages": [{"role": "user", "content": "..."}]},
+  "expected": {"intent": "vendas", "response_contains": ["produto", "preço"]},
+  "metadata": {"categoria": "vendas", "dificuldade": "facil"}
+}
+"""
+

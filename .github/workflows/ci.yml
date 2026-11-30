@@ -1,0 +1,40 @@
+name: CI
+
+# Gatilho: push na branch main E pull_request para main.
+#
+# Por que não "push em qualquer branch"?
+# Se fizéssemos push + pull_request sem filtro de branch, um PR aberto
+# dispararia DUAS execuções: uma pelo push do commit e outra pelo evento
+# pull_request. Isso desperdiça minutos de CI e polui o histórico.
+# Com o filtro abaixo, push só roda em main (merge concluído) e
+# pull_request roda ao abrir/atualizar o PR — cada evento roda uma vez só.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Lint e Testes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependências (núcleo + dev)
+        run: pip install -e ".[dev]"
+
+      - name: Lint com ruff
+        run: ruff check .
+
+      - name: Testes unitários
+        run: pytest tests/unit -v

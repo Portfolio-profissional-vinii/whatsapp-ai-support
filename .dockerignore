@@ -1,0 +1,32 @@
+# Exclui do contexto de build do Docker tudo que não é necessário para rodar.
+# Resultado: imagem menor, build mais rápido, secrets fora da imagem.
+
+# Secrets — NUNCA devem entrar na imagem
+.env
+.env.*
+
+# Controle de versão
+.git
+.gitignore
+
+# Ambiente virtual local
+.venv
+venv
+
+# Testes e docs (não são necessários em produção)
+tests/
+docs/
+evals/
+
+# Dados locais (entram via volume, não na imagem)
+data/
+
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/

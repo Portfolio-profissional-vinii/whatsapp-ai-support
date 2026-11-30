@@ -1,0 +1,2 @@
+"""Observabilidade: integração com Langfuse."""
+
